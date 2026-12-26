@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", Impact, sans-serif;
+  --font-mono: "Courier Prime", "Courier New", monospace;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+
+  --color-signal: #D92B1E;
+  --color-archival: #135E3A;
+  --color-ribbon: #F2B705;
+  --color-cobalt: #1D4ED8;
+  --color-cream: #F5EFE1;
+  --color-paper: #EFE6D2;
+  --color-ink: #141210;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    font-family: var(--font-sans);
+    background: #141210;
+    color: #F5EFE1;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* Tactile paper grain overlay (inside @layer components so Tailwind position utilities like absolute win) */
+  .paper-grain {
+    position: relative;
+  }
+  .paper-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 240px 240px;
+    z-index: 1;
+  }
+}
+
+/* Giant display type matching poster aesthetics */
+.poster-type {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+/* Ruled notebook lines for typing sheets & receipts */
+.ruled-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(20, 18, 16, 0.12) 31px,
+    rgba(20, 18, 16, 0.12) 32px
+  );
+}
+
+/* Tractor-feed perforated edge */
+.tractor-holes {
+  background-image: radial-gradient(circle, rgba(20, 18, 16, 0.72) 5px, transparent 5.5px);
+  background-size: 28px 28px;
+  background-position: center;
+}
+
+/* 3D Flipbook helpers */
+.perspective-1600 {
+  perspective: 1800px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Thick retro offset button shadow */
+.brutal-shadow {
+  box-shadow: 4px 4px 0px #141210;
+}
+.brutal-shadow-sm {
+  box-shadow: 2px 2px 0px #141210;
+}
+.brutal-shadow-lg {
+  box-shadow: 8px 8px 0px #141210;
+}
+
+/* Floating cutout studio drop shadow */
+.cutout-shadow {
+  filter: drop-shadow(0 24px 28px rgba(10, 8, 6, 0.42)) drop-shadow(0 6px 10px rgba(10, 8, 6, 0.28));
+}
+
+/* Subtle keyframes */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1.2deg); }
+}
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #141210;
+}
+::-webkit-scrollbar-thumb {
+  background: #D92B1E;
+  border-radius: 4px;
+}
